@@ -1,3 +1,4 @@
+import { applySeo } from './content-seo.mjs';
 import { applyEditorial } from './editorial.mjs';
 import { applyRefresh } from './content-refresh.mjs';
 import feesBooking from './guides-extra/fees-booking.mjs';
@@ -1373,3 +1374,4 @@ for (const [path, pairs] of Object.entries(faqExtra)) {
   for (const [question, answer] of pairs) if (!seen.has(question)) faq.items.push({ question, answer });
 }
 applyRefresh(PAGES, NAV);
+applySeo(PAGES);

@@ -204,7 +204,18 @@ for (const { file, html } of rendered) {
   writeFileSync(target, html, 'utf8');
   console.log(`wrote ${file}`);
 }
-writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter(p => p.sitemap !== false).map(p => `  <url><loc>${esc(SITE + p.path)}</loc></url>`).join('\n')}\n</urlset>\n`);
+// Truthful <lastmod>: a page gets a new date only when its visible content, title or description changes.
+const LEDGER = join(ROOT, 'docs/lastmod.json');
+const ledger = existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, 'utf8')) : {};
+const today = process.env.RELEASE_DATE || new Date().toISOString().slice(0, 10);
+const lastmod = {};
+for (const page of PAGES.filter(p => p.sitemap !== false)) {
+  const content = [page.title, page.description, PAGE_TYPES[page.type](page).replace(/\?v=[0-9a-f]{10}/g, '')].join('\n');
+  const hash = createHash('sha256').update(content).digest('hex').slice(0, 16);
+  lastmod[page.path] = ledger[page.path]?.hash === hash ? ledger[page.path] : { hash, date: today };
+}
+writeFileSync(LEDGER, JSON.stringify(lastmod, null, 1) + '\n');
+writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter(p => p.sitemap !== false).map(p => `  <url><loc>${esc(SITE + p.path)}</loc><lastmod>${lastmod[p.path].date}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('wrote sitemap.xml and robots.txt');
 mkdirSync(join(ROOT,'lib/forms'),{recursive:true});
