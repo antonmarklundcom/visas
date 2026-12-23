@@ -50,6 +50,15 @@ export function applySeo(PAGES) {
     if (h1) p.hero.title = h1;
   }
 
+  const leads = {
+    '/residencia-en-paraguay/temporal/': 'Cuánto dura, qué documentos enumera la ley y qué es la residencia precaria. La lista vigente se confirma en Migraciones.',
+    '/residencia-en-paraguay/permanente/': 'Cuándo se pide, qué documentos enumera la ley y qué cuidar para no perderla. La lista vigente se confirma en Migraciones.',
+    '/residencia-en-paraguay/requisitos/': 'Los documentos que enumera la ley para la residencia temporal y la permanente, y cómo preparar los que vienen de otro país.',
+    '/guias/migraciones-paraguay/': 'Precaria, temporal o permanente: ubicá tu trámite y qué confirmar en Migraciones. Este sitio es privado y no gestiona residencias.',
+    '/guias/renovar-pasaporte-paraguayo/': 'Qué pide Identificaciones a mayores y menores, qué hacer si perdiste el pasaporte y por qué conviene revisar el vencimiento antes de pedir una visa o comprar pasajes.',
+  };
+  for (const [path, lead] of Object.entries(leads)) get(path).hero.lead = lead;
+
   // Related pages: link to the next useful step instead of the same three pages everywhere.
   const g = slug => G + slug + '/';
   const DS = g('como-llenar-el-ds-160'), EMB = g('embajada-de-estados-unidos-en-paraguay'), PAGO = g('pagar-tasa-y-agendar-visa-eeuu'), PREG = g('preguntas-entrevista-visa-americana'), VINC = g('demostrar-vinculos-con-paraguay-visa-americana'), REQ = g('requisitos-visa-americana-paraguay'), FOTO = g('foto-para-visa-americana-requisitos'), PASS = g('renovar-pasaporte-paraguayo'), MIG = g('migraciones-paraguay'), CHECK = g('checklist-visa-americana');
