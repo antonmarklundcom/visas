@@ -52,7 +52,7 @@ const guides = {
     section('oficial', 'Entrá por el sitio oficial', ['visas.com.py no es la embajada. Para instrucciones de visa, ubicación de atención y avisos vigentes, consultá el sitio de la Embajada de Estados Unidos en Paraguay. No uses una captura antigua como instrucción de cita.'], ['embassy']),
     section('cita', 'Solicitud, arancel y cita', ['Son pasos diferentes: completá la solicitud que corresponda, verificá el pago aplicable y seguí el enlace al sistema de citas publicado por la embajada. Nuestro WhatsApp no es un canal consular.'], ['form', 'fees']),
     section('visita', 'Antes de ir', ['Leé las instrucciones de tu cita para confirmar dónde presentarte, qué llevar y las condiciones de ingreso. No deduzcas horarios u objetos permitidos a partir de una guía general.']),
-    section('privado', 'Qué consultar a una asesoría', ['Podés pedir ayuda para entender el proceso o revisar tu preparación. La disponibilidad de citas y las decisiones pertenecen a la autoridad. Acordá el alcance y el costo privado antes de contratar.']),
+    section('privado', 'Qué consultar a una asesoría', ['Si contratás a una asesoría privada, pedí por escrito qué tareas incluye y cuánto cuesta. La disponibilidad de citas y las decisiones pertenecen a la autoridad.']),
   ],
   '/guias/migraciones-paraguay/': [
     section('consulta', 'Residencia y entrada al país son distintas', ['Antes de reunir documentos, definí si tu consulta es sobre ingresar, permanecer como visitante o solicitar residencia. Tu nacionalidad, situación y propósito determinan qué instrucciones necesitás consultar.'], ['migration']),

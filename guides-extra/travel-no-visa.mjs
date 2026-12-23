@@ -38,7 +38,7 @@ export default [
     path: '/guias/viajar-brasil-argentina-desde-paraguay/',
     label: 'Viajar a Brasil y Argentina',
     title: 'Viajar a Brasil y Argentina desde Paraguay',
-    description: 'Qué revisar para cruzar a Brasil y Argentina desde Paraguay: cédula, menores con permiso notarial, seguro de viaje y cruces en bus o auto.',
+    description: 'Qué revisar para cruzar a Brasil y Argentina desde Paraguay: cédula, permiso de viaje para menores, seguro de viaje y cruces en bus o auto.',
     h1: 'Viajar a Brasil y Argentina desde Paraguay: qué revisar',
     lead: 'Cruzar a Brasil o a Argentina es un viaje muy común para quienes vivimos en Paraguay, pero cada frontera tiene sus detalles. Esta guía ordena lo que conviene verificar sobre documentos, menores, seguro y cruces por tierra antes de salir.',
     inline: { label: 'Si te queda una duda, escribinos por WhatsApp', href: '/contacto/', body: 'Es una guía informativa y no reemplaza a las autoridades. Si necesitás ordenar tu preparación, contanos cómo viajás y con quién.' },
@@ -52,8 +52,8 @@ export default [
         'El plazo máximo de permanencia como turista también puede variar según el país y el momento, así que verificá cuántos días se admiten antes de armar el itinerario. Conservá el comprobante de ingreso si te lo entregan y fijate en la fecha de salida. Pasarse del plazo puede traer inconvenientes migratorios que son más fáciles de evitar si lo planificás con tiempo.',
       ]],
       ['menores', 'Menores de edad: autorización de viaje', [
-        'Cuando un niño, niña o adolescente viaja sin ambos padres, suele pedirse una autorización de viaje otorgada ante un escribano. Esto aplica, por ejemplo, si viaja con uno solo de los progenitores, con otro familiar, con un tercero o solo. La autorización es un documento notarial: se tramita con un escribano y no es algo que se gestione desde un sitio informativo.',
-        'Cada caso tiene particularidades, como quién firma, con qué vigencia y qué documentos acompañan. No podemos darte asesoramiento legal. Consultá la información de la Dirección Nacional de Migraciones de Paraguay y hablá con un escribano de confianza antes de la fecha de salida. Revisá también si el país de destino exige algo adicional y llevá el original, junto con los documentos de identidad del menor y de quien lo acompaña.',
+        'Cuando un niño, niña o adolescente viaja sin ambos padres, por ejemplo con uno solo de ellos, con otro familiar, con un tercero o solo, hace falta una autorización para viajar al exterior. En Paraguay se tramita en el Juzgado de Paz de la zona donde vive el menor, no en este sitio, y el Poder Judicial informa que el trámite es gratuito.',
+        'Según el Poder Judicial, se presentan el certificado de nacimiento y la cédula del menor, y las cédulas de los padres, en original y fotocopia; si viaja con un tercero, también la cédula del acompañante. Después el documento pasa por la legalización judicial y por el Ministerio de Relaciones Exteriores. Confirmá los pasos vigentes en pj.gov.py antes de la fecha de salida. Revisá también si el país de destino exige algo adicional y llevá el original, junto con los documentos de identidad.',
       ]],
       ['seguro', 'Seguro de viaje y salud', [
         'El seguro médico de viaje se menciona a menudo como recomendable e incluso como requisito en algunos casos, sobre todo para Argentina, pero no lo damos como una regla universal. Confirmá en la fuente oficial vigente si te lo pueden pedir según tu forma de ingreso y tu situación. Además, un seguro puede ahorrarte problemas si necesitás atención médica fuera de Paraguay.',
@@ -69,7 +69,7 @@ export default [
       ]],
       ['antes-de-salir', 'Revisión final antes de salir', [
         'Antes del viaje, repasá una lista corta: documento vigente, autorización de viaje si corresponde, seguro, datos del alojamiento y un medio para cubrir gastos. Guardá copias en el teléfono, aparte del original, y anotá los contactos del consulado de Paraguay en el país de destino. Es información de organización personal, no una lista oficial ni una exigencia que se aplique igual a todas las personas.',
-        'Como las reglas migratorias pueden actualizarse, confirmá todo en las fuentes oficiales poco antes de salir, no solo cuando empezás a planificar. Visas.com.py es un sitio privado e independiente de información y no reemplaza a las autoridades migratorias ni a un escribano. Ningún texto de esta guía asegura cómo será el control de frontera en tu caso, que decide siempre la autoridad de cada país. Ante cualquier duda, preguntá antes de viajar.',
+        'Como las reglas migratorias pueden actualizarse, confirmá todo en las fuentes oficiales poco antes de salir, no solo cuando empezás a planificar. Visas.com.py es un sitio privado e independiente de información y no reemplaza a las autoridades migratorias ni judiciales. Ningún texto de esta guía asegura cómo será el control de frontera en tu caso, que decide siempre la autoridad de cada país. Ante cualquier duda, preguntá antes de viajar.',
       ]],
     ],
   },
