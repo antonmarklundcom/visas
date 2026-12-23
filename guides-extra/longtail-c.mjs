@@ -97,8 +97,8 @@ export default [
         "menores",
         "Menores de edad que viajan",
         [
-          "Cuando un niño, niña o adolescente viaja sin ambos padres, suele exigirse una autorización de viaje otorgada ante un escribano. Esto vale, por ejemplo, si viaja con uno solo de los progenitores, con otro familiar o solo. Las exigencias exactas varían según el país y la situación familiar, y no es un trámite que pueda gestionarse desde un sitio informativo. Los requisitos pueden cambiar según el país, y por eso lo más prudente es consultar con tiempo, sin dejar el trámite para la semana del viaje.",
-          "Consultá con un escribano de confianza y con la Dirección Nacional de Migraciones de Paraguay cuál es el documento que corresponde en tu caso, con qué vigencia y con qué copias. Revisá también si Chile o Uruguay piden algo adicional. Llevá siempre el original, el documento de identidad del menor y el de quien lo acompaña, y guardalos en un lugar de fácil acceso. Una carpeta ordenada con originales y copias, a mano y no enterrada en una valija, ahorra demoras en la frontera y en el aeropuerto."
+          "Cuando un niño, niña o adolescente viaja sin ambos padres, por ejemplo con uno solo de ellos, con otro familiar, con un tercero o solo, hace falta una autorización para viajar al exterior. En Paraguay se tramita en el Juzgado de Paz de la zona donde vive el menor, no en este sitio, y el Poder Judicial informa que el trámite es gratuito. Hacelo con tiempo, sin dejarlo para la semana del viaje.",
+          "Según el Poder Judicial, se presentan el certificado de nacimiento y la cédula del menor, y las cédulas de los padres, en original y fotocopia; si viaja con un tercero, también la cédula del acompañante. Después el documento pasa por la legalización judicial y por el Ministerio de Relaciones Exteriores. Confirmá los pasos vigentes en pj.gov.py antes de la fecha de salida. Revisá también si Chile o Uruguay piden algo adicional, y guardá los originales y las copias en una carpeta a mano."
         ]
       ],
       [

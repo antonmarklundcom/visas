@@ -21,7 +21,7 @@ export function applyInformationStage(pages) {
  '/en/canada-visa-from-paraguay/':['A visit and a study plan have different requirements. Start with your purpose and the official IRCC instructions.','Check the entry document or permit applicable to your passport and purpose.','Compare your answers with your documents before submitting.','Follow instructions for biometrics or additional information issued for your application.'],
  };
  for(const [path,copy]of Object.entries(topics)){
-  const p=get(path),en=p.lang==='en';p.hero.lead=copy[0];p.description=copy[0].split('. ')[0]+'.';p.hero.eyebrow=en?'Visa information':'Información para tu trámite';
+  const p=get(path),en=p.lang==='en';p.hero.lead=copy[0];p.description=copy[0].length<155?copy[0]:copy[0].split('. ')[0].replace(/\.$/,'')+'.';p.hero.eyebrow=en?'Visa information':'Información para tu trámite';
   const audience=p.sections.find(s=>s.type==='bullets');
   const bridge=p.path==='/residencia-en-paraguay/'?p.sections.filter(s=>s.type==='prose'&&s.items.some(i=>i.links?.some(l=>l.href.includes('paraguayresidencyguide')))):[];
   const destinations=p.sections.filter(s=>s.type==='services'||s.type==='destinations');

@@ -138,7 +138,7 @@ export const PAGES = [
   },
   {
     type: 'simple', path: '/contacto/', label: 'Contacto', waContext: 'contacto',
-    title: 'Contacto para asesoría de visas | visas.com.py', description: 'Contanos qué visa necesitás. Dejanos tu número o escribinos por WhatsApp para conversar sobre tu caso desde Paraguay.',
+    title: 'Contacto para asesoría de visas | visas.com.py', description: 'Contanos qué visa necesitás. Prepará un mensaje breve y escribinos por WhatsApp con tu consulta desde Paraguay.',
     hero: { eyebrow: 'Empecemos por tu caso', title: 'Contanos adónde querés ir.', lead: 'No hace falta que tengas todo resuelto. Dejanos tu consulta y un número para conversar. Respondemos en horario de oficina, lun-vie.' },
     sections: [{ type: 'contact', title: 'Tu consulta', body: 'El teléfono es el único dato obligatorio.', alternative: '¿Preferís escribirnos directamente?', alternativeBody: 'Abrí WhatsApp y contanos qué viaje tenés en mente.' }],
   },
@@ -989,14 +989,14 @@ export const EN_NAV = [
 ];
 const entryPage = service({
   path: '/en/paraguay-visa/', lang: 'en', label: 'Paraguay entry visa', eyebrow: 'Paraguay · Before you travel',
-  title: 'Paraguay visa: entry advice in English | visas.com.py',
-  description: 'Check your Paraguay entry visa route by nationality. Get help preparing a consular file and coordinating an appointment before you travel.',
+  title: 'Paraguay visa: entry information in English | visas.com.py',
+  description: 'Check your Paraguay entry visa route by nationality and find the official instructions before you travel.',
   h1: 'Paraguay visa: check your route before you travel',
   lead: 'Whether you need a visa to enter Paraguay depends on your nationality. We help you check the route that applies to you and prepare a consular application when one is needed, without treating another traveller’s experience as your instructions.',
   audience: [
     'You are planning a visit and want to check whether your nationality allows visa-free entry, a visa on arrival or requires a consular application before travel.',
     'You have found conflicting advice online and need to separate your own entry questions from someone else’s experience with a different passport.',
-    'You need help organising a consular file and coordinating the appointment once the applicable route and instructions have been confirmed.',
+    'You want to know which official instructions to read before you prepare a consular application and book an appointment yourself.',
   ],
   help: [
     ['Check your nationality and route', 'Some nationalities enter visa-free, some eligible nationalities can obtain a visa on arrival at Silvio Pettirossi airport in Asunción, and others must apply at a Paraguayan consulate before travelling. We check which route applies to you.'],
@@ -1033,8 +1033,8 @@ const entryPage = service({
 entryPage.hero.image = 'paraguay-entry-visa-arrivals-hall-asuncion';
 const usPage = service({
   path: '/en/us-visa-from-paraguay/', lang: 'en', label: 'US visa from Paraguay', eyebrow: 'United States · Visitor visa',
-  title: 'US visa from Paraguay: English help | visas.com.py',
-  description: 'US visitor visa preparation in English from Paraguay: DS-160 review, official appointment guidance and interview practice for your circumstances.',
+  title: 'US visa from Paraguay: English guide | visas.com.py',
+  description: 'US visitor visa information in English from Paraguay: the DS-160, the official fee and appointment system, and what to expect at the interview.',
   h1: 'Apply for a US visa from Paraguay with clear preparation',
   lead: 'Applying from Paraguay can raise extra questions when you hold another country’s passport. We help foreign residents and Paraguayans who prefer English prepare a US visitor visa application, starting with their real travel plans and the instructions that apply to their case.',
   audience: [
@@ -1073,8 +1073,8 @@ const usPage = service({
 usPage.hero.image = 'expat-us-visa-application-office-asuncion';
 const canadaPage = service({
   path: '/en/canada-visa-from-paraguay/', lang: 'en', label: 'Canada visa from Paraguay', eyebrow: 'Canada · Visits and studies',
-  title: 'Canada visa from Paraguay: English advice | visas.com.py',
-  description: 'English guidance on Canadian visitor visa and study permit preparation from Paraguay. Review your purpose, documents and online application.',
+  title: 'Canada visa from Paraguay: English guide | visas.com.py',
+  description: 'Information in English on Canadian visitor visas and study permits from Paraguay, with links to the official IRCC instructions.',
   h1: 'Canada visa from Paraguay: prepare for your purpose',
   lead: 'A visit to Canada and a plan to study there call for different preparation. We help you organise your questions, documents and online application in English, with visitor visa support and study permit orientation based on your actual plans.',
   audience: [
@@ -1115,7 +1115,7 @@ canadaPage.hero.imageAlt = 'Traveller with a suitcase overlooking Toronto and th
 const residencyBridge = {
   type: 'simple', path: '/en/residency-in-paraguay/', lang: 'en', label: 'Residency in Paraguay', waContext: 'Residency bridge: entry, US or Canada visa',
   title: 'Residency in Paraguay: where to start | visas.com.py',
-  description: 'Find the Paraguay Residency Guide for residency, citizenship and living in Paraguay. Contact visas.com.py for entry, US or Canada visa preparation.',
+  description: 'Find the Paraguay Residency Guide for residency, citizenship and living in Paraguay. Entry, US and Canada visas are covered in separate pages here.',
   hero: { eyebrow: 'Planning your move', title: 'Residency in Paraguay: start with the guide', lead: 'For questions about settling in Paraguay, start with the Paraguay Residency Guide. It is the place to explore residency, citizenship and living in Paraguay, and to organise the questions that matter to your own move.', image: 'residencia-en-paraguay-extranjeros-costanera-asuncion', imageAlt: 'A couple walking along the Costanera in Asunción with Palacio de López in the background' },
   sections: [
     { type: 'prose', items: [
@@ -1128,8 +1128,8 @@ const residencyBridge = {
 const enTickets = [entryPage, usPage, canadaPage, residencyBridge].map((p, i) => ({ href: p.path, eyebrow: i === 3 ? 'Planning your move' : 'Visa preparation', title: p.label, body: p.description, tag: i === 3 ? 'Guide' : 'English', icon: ['passport', 'plane', 'maple-leaf', 'house'][i] }));
 PAGES.push(entryPage, usPage, canadaPage, residencyBridge, {
   type: 'en-index', path: '/en/', lang: 'en', label: 'Visa help in Paraguay', waContext: 'English visa help in Paraguay',
-  title: 'Visa help in Paraguay | visas.com.py',
-  description: 'Visa advice in English: entry to Paraguay, US and Canada applications from Paraguay, and a separate guide for residency questions.',
+  title: 'Visa information in Paraguay, in English | visas.com.py',
+  description: 'Visa information in English: entry to Paraguay, US and Canada applications from Paraguay, and a separate guide for residency questions.',
   hero: { eyebrow: 'Independent advice · In English', title: 'Your visa plans, clearly prepared.', lead: 'Coming to Paraguay or planning a trip from here? Start with your nationality, where you live and your destination. We help you prepare your application with clear information and honest answers.', primary: 'Discuss my visa enquiry', image: 'expat-us-visa-application-office-asuncion' },
   sections: [{ type: 'services', title: 'Where would you like to start?', body: 'Choose your destination for visa preparation. For settling in Paraguay, follow the residency page to the separate guide.', items: enTickets }],
 });
@@ -1142,7 +1142,7 @@ PAGES.find(p => p.path === '/').sections.find(s => s.type === 'services').groups
 ];
 PAGES.push(
  { type: 'simple', lang: 'en', path: '/en/contact/', label: 'Contact', waContext: 'English contact form',
- title: 'Contact us for visa advice | visas.com.py', description: 'Tell us about your destination and visa enquiry. Leave your phone number or contact us on WhatsApp for advice in English.',
+ title: 'Contact visas.com.py in English', description: 'Tell us your destination and your visa question. Prepare a short message and send it on WhatsApp, in English.',
  hero: { eyebrow: 'Let’s talk', title: 'Tell us about your travel plans.', lead: 'Share your destination and your main question so we can discuss your next step.' },
  sections: [{ type: 'contact', title: 'Your enquiry', body: 'Your phone number is the only required detail.', alternative: 'Prefer to message us directly?', alternativeBody: 'Open WhatsApp and tell us about the trip you have in mind.' }] },
  { type: 'simple', lang: 'en', path: '/en/thank-you.html', label: 'Thank you', waContext: 'English enquiry follow-up', sitemap: false,

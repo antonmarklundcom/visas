@@ -73,19 +73,21 @@ export function applyRefresh(pages, nav) {
   brasil:{label:'Brasil: información consular de visas',href:'https://www.gov.br/mre/pt-br/assuntos/portal-consular/quem-contatar/vistos'},
   vwp:{label:'Estados Unidos: países y condiciones del Visa Waiver Program',href:'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html'},
   photo:{label:'Estados Unidos: requisitos oficiales de fotografías',href:'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html'},
+  minors:{label:'Poder Judicial: autorización para viajar al exterior de niños, niñas y adolescentes',href:'https://www.pj.gov.py/contenido/460-requisito-permiso-del-menor'},
   denial:{label:'Estados Unidos: negativas y procesamiento administrativo',href:'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-denials.html'},
  };
  for(const [path,keys]of Object.entries({
   '/guias/viajar-a-mexico-desde-paraguay/':['mexico'],
   '/guias/viajar-al-reino-unido-desde-paraguay/':['uk','eta'],
   '/guias/renovar-pasaporte-paraguayo/':['passport'],
-  '/guias/viajar-a-chile-y-uruguay-desde-paraguay/':['chile','uruguay'],
-  '/guias/viajar-brasil-argentina-desde-paraguay/':['brasil','argentina'],
+  '/guias/viajar-a-chile-y-uruguay-desde-paraguay/':['chile','uruguay','minors'],
+  '/guias/viajar-brasil-argentina-desde-paraguay/':['brasil','argentina','minors'],
   '/guias/esta-paraguayos-no-aplica/':['vwp'],
   '/guias/foto-para-visa-americana-requisitos/':['photo'],
   '/guias/procesamiento-administrativo-221g-visa-americana/':['denial'],
   '/guias/destinos-sin-visa-para-paraguayos/':['mexico','uk','eta','brasil','argentina'],
  }))get(path).sources=keys.map(key=>official[key]);
+ for(const path of ['/guias/viajar-a-chile-y-uruguay-desde-paraguay/','/guias/viajar-brasil-argentina-desde-paraguay/','/guias/estafas-visa-americana-paraguay/','/guias/pagar-tasa-y-agendar-visa-eeuu/','/guias/embajada-de-estados-unidos-en-paraguay/'])get(path).updated='2026-12-23';
  // Remove the inherited universal interview-timing claim; waivers exist.
  const scams=get('/guias/estafas-visa-americana-paraguay/').sections.find(s=>s.type==='article');
  for(const part of scams.items)part.paragraphs=part.paragraphs.map(p=>p.replace('y se toma después de una entrevista.','y se toma mediante el procedimiento oficial aplicable.'));
