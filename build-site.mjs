@@ -183,7 +183,7 @@ function headExtras(page) {
 function render(page) {
   if (!PAGE_TYPES[page.type]) throw new Error(`Unknown page type: ${page.type}`);
   return `<!doctype html>
-<html lang="${esc(page.lang || 'es')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(page.title)}</title><meta name="description" content="${esc(page.description)}"><link rel="canonical" href="${SITE}${page.path}"><meta property="og:type" content="${page.type === 'guide' ? 'article' : 'website'}"><meta property="og:locale" content="${page.lang === 'en' ? 'en_US' : 'es_PY'}"><meta property="og:site_name" content="visas.com.py"><meta property="og:title" content="${esc(page.title)}"><meta property="og:description" content="${esc(page.description)}"><meta property="og:url" content="${SITE}${page.path}"><meta name="theme-color" content="#F6F1E7"><link rel="icon" type="image/svg+xml" href="${assets.icon}"><link rel="preload" href="/assets/fonts/manrope-latin.woff2?v=fc89b9bf3a" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/fraunces-latin.woff2?v=ba86cdf481" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${assets.css}">${(page.alternates || []).map(a => `<link rel="alternate" hreflang="${esc(a.lang)}" href="${SITE}${esc(a.path)}">`).join('')}${schemas(page)}${headExtras(page)}</head>
+<html lang="${esc(page.lang || 'es')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(page.title)}</title><meta name="description" content="${esc(page.description)}"><link rel="canonical" href="${SITE}${page.path}"><meta property="og:type" content="${page.type === 'guide' ? 'article' : 'website'}"><meta property="og:locale" content="${page.lang === 'en' ? 'en_US' : 'es_PY'}"><meta property="og:site_name" content="visas.com.py"><meta property="og:title" content="${esc(page.title)}"><meta property="og:description" content="${esc(page.description)}"><meta property="og:url" content="${SITE}${page.path}"><meta name="theme-color" content="#F6F1E7"><link rel="icon" type="image/svg+xml" href="${assets.icon}"><link rel="preload" href="/assets/fonts/manrope-latin.woff2?v=fc89b9bf3a" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/fraunces-latin.woff2?v=4512eb4b34" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${assets.css}">${(page.alternates || []).map(a => `<link rel="alternate" hreflang="${esc(a.lang)}" href="${SITE}${esc(a.path)}">`).join('')}${schemas(page)}${headExtras(page)}</head>
 <body data-page-type="${page.type}" data-wa-number="${WA_NUMBER}" data-wa-page-label="${esc(page.waContext || page.label || page.hero.title)}" data-wa-page-url="${esc(SITE + page.path)}">${header(page)}<div class="site-role"><div class="container"><span>${ui(page,"Información privada e independiente. Sin afiliación a embajadas o gobiernos.","Private, independent information. No embassy or government affiliation.")}</span><a href="${ui(page,"/nosotros/","/en/")}">${ui(page,"Sobre este sitio","About this site")} ↗</a></div></div><main id="main" tabindex="-1">${PAGE_TYPES[page.type](page)}</main>${footer(page)}${waMenu(page)}<button class="privacy-settings" type="button" data-privacy-settings hidden>${ui(page,'Preferencias de privacidad','Privacy settings')}</button><div class="consent-panel" data-consent hidden role="region" aria-label="${ui(page,'Analítica opcional','Optional analytics')}"><p>${ui(page,'¿Permitir estadísticas de uso? Es opcional y no incluye tu consulta ni teléfono.','Allow usage statistics? Optional; your enquiry and phone are not included.')}</p><button type="button" data-consent-choice="yes">${ui(page,'Aceptar','Allow')}</button><button type="button" data-consent-choice="no">${ui(page,'Solo lo necesario','Necessary only')}</button></div><script src="${assets.js}" defer></script></body></html>\n`;
 }
 // Validate the whole batch before writing; only records determine output routes.
@@ -204,7 +204,18 @@ for (const { file, html } of rendered) {
   writeFileSync(target, html, 'utf8');
   console.log(`wrote ${file}`);
 }
-writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter(p => p.sitemap !== false).map(p => `  <url><loc>${esc(SITE + p.path)}</loc></url>`).join('\n')}\n</urlset>\n`);
+// Truthful <lastmod>: a page gets a new date only when its visible content, title or description changes.
+const LEDGER = join(ROOT, 'docs/lastmod.json');
+const ledger = existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, 'utf8')) : {};
+const today = process.env.RELEASE_DATE || new Date().toISOString().slice(0, 10);
+const lastmod = {};
+for (const page of PAGES.filter(p => p.sitemap !== false)) {
+  const content = [page.title, page.description, PAGE_TYPES[page.type](page).replace(/\?v=[0-9a-f]{10}/g, '')].join('\n');
+  const hash = createHash('sha256').update(content).digest('hex').slice(0, 16);
+  lastmod[page.path] = ledger[page.path]?.hash === hash ? ledger[page.path] : { hash, date: today };
+}
+writeFileSync(LEDGER, JSON.stringify(lastmod, null, 1) + '\n');
+writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter(p => p.sitemap !== false).map(p => `  <url><loc>${esc(SITE + p.path)}</loc><lastmod>${lastmod[p.path].date}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('wrote sitemap.xml and robots.txt');
 mkdirSync(join(ROOT,'lib/forms'),{recursive:true});

@@ -44,6 +44,7 @@ for(const p of PAGES){const h=pages.get(p.path);if(!h)continue;const prefix=p.pa
 for(const a of assets)check(fs.existsSync(path.join(ROOT,a)), 'missing asset '+a);
 for(const [es,en] of LANGUAGE_PAIRS)for(const route of [es,en]){const h=pages.get(route)||'';for(const [lang,r] of [['es',es],['en',en],['x-default',es]])check(h.includes(`hreflang="${lang}" href="${SITE+r}"`),route+' reciprocal hreflang');}
 const sitemap=fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8');const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.deepEqual(urls.sort(),PAGES.filter(p=>p.sitemap!==false).map(p=>SITE+p.path).sort());
+check([...sitemap.matchAll(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)].length===urls.length,'every sitemap entry has a lastmod date');
 const htaccess=fs.readFileSync(path.join(ROOT,'.htaccess'),'utf8');
 check(htaccess.split('\n').filter(l=>/X-Robots-Tag/i.test(l)).every(l=>/env=is_staging\s*$/.test(l)),'noindex header only on a positively matched staging host');
 for(const p of PAGES)check(!/\.\.$/.test(p.description),p.path+': description ends with a double full stop');

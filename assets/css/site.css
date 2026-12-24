@@ -1,4 +1,4 @@
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/fraunces-latin.woff2?v=ba86cdf481') format('woff2')}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('/assets/fonts/fraunces-latin.woff2?v=4512eb4b34') format('woff2')}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url('/assets/fonts/manrope-latin.woff2?v=fc89b9bf3a') format('woff2')}
 :root {
   --paper:      #F6F1E7;   /* page background */
@@ -20,7 +20,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { margin: 0 0 .6em; font-family: var(--font-display); font-weight: 600; font-variation-settings: "opsz" 144; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance; }
+h1, h2, h3 { margin: 0 0 .6em; font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance; }
 h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); max-width: 13ch; }
 h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); max-width: 23ch; }
 h3 { font-size: 1.35rem; line-height: 1.2; }
