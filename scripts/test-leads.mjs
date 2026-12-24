@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { fetchLocal as fetch } from './local-test-http.mjs';
 import { spawn } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rm, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -64,6 +64,7 @@ try{
  await check('Private copy of every enquiry, no key inside',async()=>{for(const [,row] of await rows()){assert(row.payload.phone);assert(!JSON.stringify(row).includes(KEY));}});
  await check('Scheduled retry delivers what was waiting, skips refused ones, keeps its key',async()=>{for(const [f,row] of await rows())if(row.status==='pending')await writeFile(f,JSON.stringify({...row,last_attempt:0}));const [code,out]=await cli('scripts/queue.php','--send','--prune');assert.equal(code,0,out);const r=JSON.parse(out);assert.equal(r.pending,0);assert.equal(r.rejected,2);for(const [f,row] of await rows())if(row.status==='delivered')assert(stored.has(path.basename(f,'.json')));});
  await check('Private copies are removed after 30 days',async()=>{const [[old],[fresh]]=await rows();const row=JSON.parse(await readFile(old,'utf8'));await writeFile(old,JSON.stringify({...row,created:row.created-31*86400}));await cli('scripts/queue.php','--prune');const left=(await rows()).map(r=>r[0]);assert(!left.includes(old)&&left.includes(fresh));});
+ await check('Old attempt counters are removed, recent ones stay',async()=>{const f=path.join(storage,'rate.json'),has=async()=>(await readdir(storage)).includes('rate.json');await post({telefono:'x'});await cli('scripts/queue.php','--prune');assert(await has());const past=new Date(Date.now()-2*3600e3);await utimes(f,past,past);await cli('scripts/queue.php','--prune');assert(!(await has()));});
  await check('Connection check uses test mode and stores nothing',async()=>{const before=stored.size,[code,out]=await cli('scripts/responde-check.php','--send-test');assert.equal(code,0,out);assert.equal(headers['x-responde-test'],'1');assert.equal(stored.size,before);assert(!out.includes(KEY));});
  await check('No-JS form retains escaped input on error',async()=>{const [s,html]=await post({telefono:'x',nombre:'<script>alert(1)</script>'},false);assert.equal(s,422);assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));assert.ok(html.includes(`value="${token.csrf}"`));});
  await reset();await check('Rate limit enforces 8 attempts per 10 minutes',async()=>{for(let i=0;i<8;i++)assert.equal((await post({telefono:'x'}))[0],422);assert.equal((await post({telefono:'x'}))[0],429);});

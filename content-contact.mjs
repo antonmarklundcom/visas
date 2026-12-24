@@ -28,14 +28,14 @@ const rewrite = value => {
 };
 
 const privacy = en => en ? [
-  { title: 'Information collected', body: 'Your phone number and, if you add them, your name, email, topic and message. We also receive the page you came from on this website and, when available, the campaign that brought you here.' },
+  { title: 'Information collected', body: 'Your phone number and, if you add them, your name, email, topic and message. We also receive the page you came from on this website and, when available, the campaign that brought you here. To stop abusive submissions, the form temporarily keeps a code derived from your internet address.' },
   { title: 'What we use it for', body: 'We use this information only to handle your enquiry. The website sends it to Responde, the system where we receive and answer enquiries.' },
   { title: 'How long it is kept', body: 'The website keeps a private copy, not publicly accessible, for 30 days, so that no enquiry is lost if delivery is interrupted. Enquiries in Responde are kept separately, for follow-up.' },
   { title: 'Share only what is needed', body: 'A destination and a general question are enough. Do not send passports, identity documents, passwords, medical records or payment information.' },
   { title: 'Questions about your information', body: 'Use the contact form to ask for access, correction or deletion. Include the reference of your enquiry and do not attach identity documents.', links: [{ label: 'Contact about privacy', href: '/en/contact/' }] },
   { title: 'Optional measurement', body: 'Optional analytics are currently disabled. If they are enabled later, the website asks for your choice first. They never include the content of your form.' },
 ] : [
-  { title: 'Información que recibimos', body: 'Tu teléfono y, si los agregás, tu nombre, correo, tema y mensaje. También recibimos la página de este sitio desde la que llegaste al formulario y, cuando existe, la campaña que te trajo.' },
+  { title: 'Información que recibimos', body: 'Tu teléfono y, si los agregás, tu nombre, correo, tema y mensaje. También recibimos la página de este sitio desde la que llegaste al formulario y, cuando existe, la campaña que te trajo. Para frenar envíos abusivos, el formulario guarda de forma temporal un código derivado de tu dirección de internet.' },
   { title: 'Para qué la usamos', body: 'Usamos estos datos únicamente para atender tu consulta. El sitio los envía a Responde, el sistema donde recibimos y contestamos las consultas.' },
   { title: 'Cuánto tiempo se conserva', body: 'El sitio guarda una copia privada, sin acceso público, durante 30 días, para que ninguna consulta se pierda si el envío se interrumpe. En Responde la consulta se conserva por separado, para el seguimiento.' },
   { title: 'Compartí solo lo necesario', body: 'Alcanza con tu destino y una duda general. No envíes pasaportes, documentos de identidad, contraseñas, antecedentes médicos ni datos de pago.' },

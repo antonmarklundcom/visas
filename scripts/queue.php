@@ -21,6 +21,8 @@ try{
    visas_save($file,$row);
   }
  }
+ // Attempt counters only matter for ten minutes; drop them once they are older than an hour.
+ if($prune&&!$dry&&is_file($dir.'/rate.json')&&filemtime($dir.'/rate.json')<$now-3600)unlink($dir.'/rate.json');
  echo json_encode(['dry_run'=>$dry,'send'=>$send,'prune'=>$prune,'pending'=>$pending,'delivered'=>$delivered,'rejected'=>$rejected,'expired'=>$expired,'failed'=>$failed,'responde_configured'=>$configured]).PHP_EOL;
  if($pending>0)error_log('[visas] queue_attention pending='.$pending);
 }finally{flock($lock,LOCK_UN);fclose($lock);}
