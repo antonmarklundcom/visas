@@ -1,5 +1,7 @@
 # Hostinger release — 19 September 2026
 
+> **Superseded, 23 Dec 2026:** the form is always on and sends to Responde; WhatsApp and VenderCRM are gone. Follow `DEPLOY.md` section 2.
+
 ## Delivered / not live
 
 The public_html archive is built and verified locally. Uploading/extracting it changes production immediately. No upload or production test has been performed. Back up current public_html plus any private configuration before replacing public files. Retain .well-known, verification files and unrelated hosting files.
@@ -29,7 +31,7 @@ Restore the public_html backup and previous private configuration if required; p
 
 ## Fable follow-up release
 
-The current public build is WhatsApp-first. Contact pages and the landing page do not advertise or render the CRM form. The tested PHP handler and private form templates remain available for later integration. Before re-enabling the public form, configure and verify CRM receipt, private storage and queue monitoring; then build with VISAS_CONTACT_FORM=1. This is a build setting, not a hosting environment switch for already-generated HTML. Default builds keep it off.
+The contact form is the only contact path; see DEPLOY.md section 2.
 
 Current information-only copy is applied in content-information.mjs through the existing editorial pass. Changes to legacy service copy in content.mjs may be superseded there. See FABLE-FOLLOWUP.md for the scope and remaining work.
 

@@ -1,4 +1,5 @@
 import { applySeo } from './content-seo.mjs';
+import { applyContact } from './content-contact.mjs';
 import { applyEditorial } from './editorial.mjs';
 import { applyRefresh } from './content-refresh.mjs';
 import feesBooking from './guides-extra/fees-booking.mjs';
@@ -11,26 +12,7 @@ import longtailC from './guides-extra/longtail-c.mjs';
 import glossaryHub from './guides-extra/glossary-hub.mjs';
 import faqExtra from './guides-extra/faq-extra.mjs';
 export const ANALYTICS_ID = '';
-export const CONTACT_FORM_ENABLED = process.env.VISAS_CONTACT_FORM === '1';
-export const WA_MENU = [
-  ['turista', 'Visa de turista EE.UU. primera vez'],
-  ['renovacion', 'Renovar mi visa americana'],
-  ['estudiante', 'Visa de estudiante o Work and Travel'],
-  ['denegada', 'Me negaron la visa'],
-  ['otro-destino', 'Otro destino (Canadá, España, Australia)'],
-  ['paraguay', 'Residencia o visa para entrar a Paraguay'],
-  ['otra', 'Otra consulta'],
-].map(([id, label]) => ({ id, label }));
 export const SITE = 'https://visas.com.py';
-export const WA_NUMBER = '595992279599';
-export function waMessage(page, interest = '') {
-  const context = page.waContext || page.label || page.hero.title;
-  const source = SITE + page.path;
-  return page.lang === 'en'
-    ? `Hi! I found visas.com.py. Page: ${context} (${source}). ${interest ? `Interested in: ${interest}. ` : ''}My question:`
-    : `Hola! Vengo de visas.com.py. Página: ${context} (${source}). ${interest ? `Me interesa: ${interest}. ` : ''}Mi consulta:`;
-}
-export const waHref = (page, interest = '') => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMessage(page, interest))}`;
 export const DISCLAIMER = 'visas.com.py es un sitio privado e independiente de información sobre visas. No estamos afiliados a la Embajada de los Estados Unidos ni a ningún gobierno. La decisión sobre cada visa la toma la autoridad competente. Ningún resultado está asegurado ni prometido.';
 
 export const SERVICES = [
@@ -95,7 +77,7 @@ function service(d) {
   const en = d.lang === 'en';
   return {
     type: d.type || 'service', path: d.path, lang: d.lang || 'es', label: d.label,
-    waContext: d.label, title: d.title, description: d.description, alternates: d.alternates,
+    title: d.title, description: d.description, alternates: d.alternates,
     breadcrumbs: d.path.startsWith('/visa-americana/') && d.path !== '/visa-americana/'
       ? [{ label: 'Visa americana', href: '/visa-americana/' }, { label: d.label, href: d.path }] : undefined,
     hero: { eyebrow: d.eyebrow, title: d.h1, lead: d.lead, primary: en ? 'Discuss my case on WhatsApp' : 'Evaluar mi caso por WhatsApp' },
@@ -115,7 +97,7 @@ function service(d) {
 // A page is a record; ordered section records use the shared block renderers.
 export const PAGES = [
   {
-    type: 'home', path: '/', label: 'Inicio', waContext: 'inicio · visa americana en Paraguay',
+    type: 'home', path: '/', label: 'Inicio',
     title: 'Visa americana desde Paraguay: asesoría para Estados Unidos',
     description: 'Prepará tu visa americana desde Paraguay: revisión del DS-160, cita y simulacro de entrevista. Contanos tu caso por WhatsApp.',
     hero: { eyebrow: 'Asesoría de visas · Paraguay', title: 'Tu visa americana, sin improvisar.', lead: 'Te acompañamos en todo el trámite: evaluamos tu caso, completamos el DS-160 con vos, agendamos la cita y practicamos la entrevista hasta que llegues seguro a la ventanilla.', primary: 'Evaluar mi caso por WhatsApp', secondary: { label: 'Ver cómo trabajamos', href: '#ruta' }, chips: ['DS-160 revisado', 'Preguntas de la entrevista', 'Preparación con vos'], ticket: true },
@@ -138,13 +120,13 @@ export const PAGES = [
     ],
   },
   {
-    type: 'simple', path: '/contacto/', label: 'Contacto', waContext: 'contacto',
+    type: 'simple', path: '/contacto/', label: 'Contacto',
     title: 'Contacto para asesoría de visas | visas.com.py', description: 'Contanos qué visa necesitás. Prepará un mensaje breve y escribinos por WhatsApp con tu consulta desde Paraguay.',
     hero: { eyebrow: 'Empecemos por tu caso', title: 'Contanos adónde querés ir.', lead: 'No hace falta que tengas todo resuelto. Dejanos tu consulta y un número para conversar. Respondemos en horario de oficina, lun-vie.' },
     sections: [{ type: 'contact', title: 'Tu consulta', body: 'El teléfono es el único dato obligatorio.', alternative: '¿Preferís escribirnos directamente?', alternativeBody: 'Abrí WhatsApp y contanos qué viaje tenés en mente.' }],
   },
   {
-    type: 'simple', path: '/privacidad/', label: 'Privacidad', waContext: 'privacidad',
+    type: 'simple', path: '/privacidad/', label: 'Privacidad',
     title: 'Privacidad de tu consulta | visas.com.py', description: 'Conocé cómo usamos los datos que compartís con visas.com.py para responder tu consulta sobre visas y residencia.',
     hero: { eyebrow: 'Tu información', title: 'Privacidad de tu consulta.', lead: 'Usamos los datos que compartís para responder tu consulta y darle seguimiento.' },
     sections: [{ type: 'prose', items: [
@@ -155,12 +137,12 @@ export const PAGES = [
     ] }],
   },
   {
-    type: 'simple', path: '/gracias.html', label: 'Gracias', waContext: 'gracias por tu consulta', sitemap: false,
+    type: 'simple', path: '/gracias.html', label: 'Gracias', sitemap: false,
     title: 'Gracias por tu consulta | visas.com.py', description: 'Gracias por contactarnos. Podés continuar tu consulta de visa por WhatsApp o volver al inicio.',
     hero: { eyebrow: 'Consulta enviada', title: 'Gracias por contarnos tu plan.', lead: 'Vamos a revisar tu consulta. Respondemos en horario de oficina, lun-vie. Si querés agregar algo, podés seguir la conversación por WhatsApp.', primary: 'Seguir por WhatsApp', secondary: { label: 'Volver al inicio', href: '/' } }, sections: [],
   },
   {
-    type: 'simple', path: '/404.html', label: 'Página no encontrada', waContext: 'página no encontrada', sitemap: false,
+    type: 'simple', path: '/404.html', label: 'Página no encontrada', sitemap: false,
     title: 'Página no encontrada | visas.com.py', description: 'No encontramos esta página. Volvé al inicio o escribinos por WhatsApp para orientarte sobre tu consulta de visa.',
     hero: { eyebrow: 'Fuera de ruta', title: 'Esta página no está en el itinerario.', lead: 'El enlace puede haber cambiado o estar incompleto. Volvé al inicio para encontrar tu próximo paso, o contanos qué necesitás.', primary: 'Consultar por WhatsApp', secondary: { label: 'Volver al inicio', href: '/' } }, sections: [],
   },
@@ -535,7 +517,7 @@ PAGES.push(service({
 
 function guide(d) {
   return {
-    type: 'guide', path: d.path, label: d.label, waContext: d.label, title: d.title, description: d.description,
+    type: 'guide', path: d.path, label: d.label, title: d.title, description: d.description,
     hero: { eyebrow: 'Guías · Preparación desde Paraguay', title: d.h1, lead: d.lead },
     breadcrumbs: [{ label: 'Guías', href: '/guias/' }, { label: d.label, href: d.path }],
     sections: [{ type: 'article', title: 'En esta guía', items: d.parts.map(([id, title, paragraphs]) => ({ id, title, paragraphs })), inline: d.inline }, CTA],
@@ -708,14 +690,14 @@ GUIDES.push(guide({
 
 PAGES.push(...GUIDES,
   {
-    type: 'hub', path: '/guias/', label: 'Guías', waContext: 'guías de preparación de visas',
+    type: 'hub', path: '/guias/', label: 'Guías',
     title: 'Guías de visa americana en Paraguay | visas.com.py',
     description: 'Leé nuestras guías sobre requisitos, DS-160, preguntas de entrevista y negativas 214(b). Prepará tu solicitud desde Paraguay con información clara.',
     hero: { eyebrow: 'Una lectura antes del próximo paso', title: 'Guías para preparar tu visa con criterio.', lead: 'Empezá por la duda que tenés hoy. Estas guías te ayudan a ordenar preguntas y documentos; las instrucciones del trámite se consultan en las fuentes oficiales.' },
     sections: [{ type: 'services', title: 'Elegí qué necesitás revisar', items: GUIDES.map(g => ({ eyebrow: 'Guía de preparación', title: g.label, body: g.description, href: g.path, tag: 'Leé la guía' })) }, CTA],
   },
   {
-    type: 'faq', path: '/preguntas-frecuentes/', label: 'Preguntas frecuentes', waContext: 'preguntas frecuentes',
+    type: 'faq', path: '/preguntas-frecuentes/', label: 'Preguntas frecuentes',
     title: 'Preguntas frecuentes sobre visas | visas.com.py',
     description: 'Respuestas sobre DS-160, entrevista, renovación, estudios, trabajo, Canadá y residencia en Paraguay. Conocé el alcance de nuestra asesoría.',
     hero: { eyebrow: 'Antes de empezar', title: 'Preguntas frecuentes sobre tu preparación.', lead: 'Entendé qué hacemos, qué depende de vos y qué corresponde a las autoridades. Si tu situación no está acá, contanos el destino y los antecedentes para orientar la consulta.' },
@@ -735,7 +717,7 @@ PAGES.push(...GUIDES,
     ]) }, CTA],
   },
   {
-    type: 'simple', path: '/nosotros/', label: 'Nosotros', waContext: 'cómo trabaja visas.com.py',
+    type: 'simple', path: '/nosotros/', label: 'Nosotros',
     title: 'Nosotros: asesoría privada de visas | visas.com.py',
     description: 'Conocé cómo trabajamos en visas.com.py: preparación con vos, responsabilidades claras y una primera conversación por WhatsApp desde Asunción.',
     hero: { eyebrow: 'Asunción · Asesoría independiente', title: 'La preparación la hacemos con vos.', lead: 'visas.com.py es una asesoría privada de visas en Asunción. Nuestro trabajo es ayudarte a ordenar tu solicitud y comprender lo que estás preparando, con una participación activa de tu parte.' },
@@ -1114,7 +1096,7 @@ const canadaPage = service({
 canadaPage.hero.image = 'visa-canada-viajero-toronto-cn-tower';
 canadaPage.hero.imageAlt = 'Traveller with a suitcase overlooking Toronto and the CN Tower at sunset';
 const residencyBridge = {
-  type: 'simple', path: '/en/residency-in-paraguay/', lang: 'en', label: 'Residency in Paraguay', waContext: 'Residency bridge: entry, US or Canada visa',
+  type: 'simple', path: '/en/residency-in-paraguay/', lang: 'en', label: 'Residency in Paraguay',
   title: 'Residency in Paraguay: where to start | visas.com.py',
   description: 'Find the Paraguay Residency Guide for residency, citizenship and living in Paraguay. Entry, US and Canada visas are covered in separate pages here.',
   hero: { eyebrow: 'Planning your move', title: 'Residency in Paraguay: start with the guide', lead: 'For questions about settling in Paraguay, start with the Paraguay Residency Guide. It is the place to explore residency, citizenship and living in Paraguay, and to organise the questions that matter to your own move.', image: 'residencia-en-paraguay-extranjeros-costanera-asuncion', imageAlt: 'A couple walking along the Costanera in Asunción with Palacio de López in the background' },
@@ -1128,7 +1110,7 @@ const residencyBridge = {
 };
 const enTickets = [entryPage, usPage, canadaPage, residencyBridge].map((p, i) => ({ href: p.path, eyebrow: i === 3 ? 'Planning your move' : 'Visa preparation', title: p.label, body: p.description, tag: i === 3 ? 'Guide' : 'English', icon: ['passport', 'plane', 'maple-leaf', 'house'][i] }));
 PAGES.push(entryPage, usPage, canadaPage, residencyBridge, {
-  type: 'en-index', path: '/en/', lang: 'en', label: 'Visa help in Paraguay', waContext: 'English visa help in Paraguay',
+  type: 'en-index', path: '/en/', lang: 'en', label: 'Visa help in Paraguay',
   title: 'Visa information in Paraguay, in English | visas.com.py',
   description: 'Visa information in English: entry to Paraguay, US and Canada applications from Paraguay, and a separate guide for residency questions.',
   hero: { eyebrow: 'Independent advice · In English', title: 'Your visa plans, clearly prepared.', lead: 'Coming to Paraguay or planning a trip from here? Start with your nationality, where you live and your destination. We help you prepare your application with clear information and honest answers.', primary: 'Discuss my visa enquiry', image: 'expat-us-visa-application-office-asuncion' },
@@ -1142,11 +1124,11 @@ PAGES.find(p => p.path === '/').sections.find(s => s.type === 'services').groups
  { title: 'Paraguay', body: 'Conocé la orientación para establecerte en Paraguay.', items: SERVICES.filter(s => s.href === '/residencia-en-paraguay/') },
 ];
 PAGES.push(
- { type: 'simple', lang: 'en', path: '/en/contact/', label: 'Contact', waContext: 'English contact form',
+ { type: 'simple', lang: 'en', path: '/en/contact/', label: 'Contact',
  title: 'Contact visas.com.py in English', description: 'Tell us your destination and your visa question. Prepare a short message and send it on WhatsApp, in English.',
  hero: { eyebrow: 'Let’s talk', title: 'Tell us about your travel plans.', lead: 'Share your destination and your main question so we can discuss your next step.' },
  sections: [{ type: 'contact', title: 'Your enquiry', body: 'Your phone number is the only required detail.', alternative: 'Prefer to message us directly?', alternativeBody: 'Open WhatsApp and tell us about the trip you have in mind.' }] },
- { type: 'simple', lang: 'en', path: '/en/thank-you.html', label: 'Thank you', waContext: 'English enquiry follow-up', sitemap: false,
+ { type: 'simple', lang: 'en', path: '/en/thank-you.html', label: 'Thank you', sitemap: false,
  title: 'Thank you for your enquiry | visas.com.py', description: 'Your enquiry has been sent. Continue the conversation on WhatsApp or return to our English home page.',
  hero: { eyebrow: 'Enquiry sent', title: 'Thank you for sharing your plans.', lead: 'We will review your enquiry. We reply during office hours, Monday to Friday. You can add more details on WhatsApp.', primary: 'Continue on WhatsApp', secondary: { label: 'Back to home', href: '/en/' } }, sections: [] }
 );
@@ -1333,18 +1315,9 @@ PAGES.find(p => p.path === '/404.html').sections = [{ type: 'prose', id: 'recove
   ],
 }] }];
 
-// P7: page records can override the shared default intent by id.
-for (const page of PAGES) {
-  if (page.lang === 'en') continue;
-  if (page.path.includes('renovacion')) page.waDefault = 'renovacion';
-  else if (/estudiante|work-and-travel/.test(page.path)) page.waDefault = 'estudiante';
-  else if (/denegada/.test(page.path)) page.waDefault = 'denegada';
-  else if (/residencia|migraciones/.test(page.path)) page.waDefault = 'paraguay';
-  else if (/canada|espana|australia/.test(page.path)) page.waDefault = 'otro-destino';
-}
 PAGES.push({
-  type: 'landing', path: '/lp/visa-americana/', sitemap: false, waDefault: 'turista',
-  label: 'Asesoría para visa americana', waContext: 'asesoría para visa americana en Paraguay',
+  type: 'landing', path: '/lp/visa-americana/', sitemap: false,
+  label: 'Asesoría para visa americana',
   title: 'Asesoría para tu visa americana en Paraguay',
   description: 'Contanos tu caso: preparación del DS-160, orientación para la cita y práctica de entrevista para tu visa americana desde Paraguay.',
   hero: { eyebrow: 'Asesoría privada · Paraguay', title: 'Asesoría para tu visa americana en Paraguay',
@@ -1375,3 +1348,4 @@ for (const [path, pairs] of Object.entries(faqExtra)) {
 }
 applyRefresh(PAGES, NAV);
 applySeo(PAGES);
+applyContact(PAGES, FOOTER);

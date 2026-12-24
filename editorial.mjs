@@ -93,7 +93,7 @@ export function applyEditorial({ PAGES, NAV, FOOTER, SERVICES, DISCLAIMER, DISCL
   FOOTER.splice(0,FOOTER.length,
     {title:'Visas',links:[{label:'Estados Unidos',href:'/visa-americana/'},{label:'Canadá',href:'/visa-canada/'},{label:'España',href:'/visa-espana/'},{label:'Australia',href:'/visa-australia/'},{label:'Residencia en Paraguay',href:'/residencia-en-paraguay/'}]},
     {title:'Información',links:[{label:'Guías',href:'/guias/'},{label:'Preguntas frecuentes',href:'/preguntas-frecuentes/'},{label:'Sobre este sitio',href:'/nosotros/'},{label:'Privacidad',href:'/privacidad/'}]},
-    {title:'Tu consulta',links:[{label:'Contacto por WhatsApp',href:'/contacto/'},{label:'Information in English',href:'/en/'}],whatsapp:true});
+    {title:'Tu consulta',links:[{label:'Contacto por WhatsApp',href:'/contacto/'},{label:'Information in English',href:'/en/'}],form:true});
   get('/nosotros/').hero.title = 'Información para dar tu próximo paso.';
   get('/nosotros/').hero.lead = 'visas.com.py reúne información sobre visas y un canal para consultas desde Paraguay. Es un sitio privado e independiente de las autoridades migratorias.';
   get('/nosotros/').sections = [{type:'prose',items:[

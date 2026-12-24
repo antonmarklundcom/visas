@@ -42,20 +42,6 @@ export function applyRefresh(pages, nav) {
  ];
  // Expose the two additional destinations without inventing services.
  home.sections[0].more=[{href:'/visa-australia/',label:'Australia'},{href:'/work-and-travel/',label:'Work and Travel'},{href:'/guias/',label:'Todas las guías'}];
- for(const path of ['/contacto/','/en/contact/']) {
-  const page=get(path),en=page.lang==='en';
-  page.hero.lead=en?'Start with your destination and a general question. You can prepare a short message below, then open WhatsApp to send it.':'Empezá con tu destino y una duda general. Prepará un mensaje breve y abrí WhatsApp cuando quieras enviarlo.';
- }
- // Explain the current public channel; describe dormant form handling only when enabled.
- for(const path of ['/privacidad/','/en/privacy/']) {
-  const page=get(path),en=page.lang==='en';
-  if(process.env.VISAS_CONTACT_FORM!=='1')page.sections=[{type:'prose',items:[
-   {title:en?'Current contact channel':'El canal de contacto actual',body:en?'The public site uses WhatsApp. The message helper works in your browser; it does not send or store your selections on this website. Opening WhatsApp does not send a message automatically. WhatsApp processes messages on its own platform.':'El sitio público usa WhatsApp. El preparador de mensajes funciona en tu navegador; no envía ni guarda tus selecciones en este sitio. Abrir WhatsApp no envía automáticamente el mensaje. WhatsApp procesa los mensajes en su propia plataforma.'},
-   {title:en?'Share only what is needed':'Compartí solo lo necesario',body:en?'A destination and a general question are enough for a first contact. Do not send passports, identity documents, passwords, medical records or payment information. Ask who will handle your enquiry before sharing further information.':'Para una primera consulta alcanza con el destino y una duda general. No envíes pasaportes, documentos de identidad, contraseñas, antecedentes médicos ni datos de pago. Confirmá quién atenderá tu consulta antes de compartir más información.'},
-   {title:en?'Questions about your information':'Consultas sobre tus datos',body:en?'Ask the operator of the WhatsApp channel about access, correction, deletion, retention and any onward transfer. This website does not publish a verified legal operator identity or a CRM retention policy.':'Consultá al responsable del canal de WhatsApp sobre acceso, corrección, eliminación, conservación y cualquier derivación. Este sitio no publica una identidad legal verificada del operador ni una política de conservación en el CRM.',links:[{label:en?'Contact about privacy':'Consultar sobre mis datos',href:en?'/en/contact/':'/contacto/'}]},
-   {title:en?'Optional measurement':'Medición opcional',body:en?'Optional analytics are currently disabled. If enabled in a future release, the website asks for your choice before loading them. Message helper selections are never included in analytics events.':'La analítica opcional está deshabilitada actualmente. Si se habilita en una versión futura, el sitio pide tu elección antes de cargarla. Las selecciones del preparador de mensajes no se incluyen en eventos de analítica.'},
-  ]}];
- }
  const costs=get('/guias/cuanto-cuesta-la-visa-americana/');
  costs.sections.find(s=>s.type==='article').items[0].rows[0]=['Solicitud B1/B2 (MRV)','USD 185 por solicitante; no reembolsable. Verificá el importe oficial antes de pagar.'];
  costs.updated='2026-10-04';
