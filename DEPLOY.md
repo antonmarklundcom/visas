@@ -35,19 +35,26 @@ Then run, from any machine with the repo checked out:
 It checks every sitemap URL, the redirects, the 404 page, that internals are private, and that
 the staging noindex guard works. It only reads; it never posts a form.
 
-## 2. Lead form and CRM (private config)
+## 2. Lead form and Responde (private config)
 
-The public site is WhatsApp-first; the contact form is off. To turn it on:
+The form is the only contact path; no phone or WhatsApp number is published (Anton, 23 Dec 2026).
+`lead-forward.php` saves each enquiry privately and sends it to `POST /businesses/{id}/leads` in Responde.
+**Do not deploy this version before steps 1 to 4 pass**: without a key, enquiries are only stored on the server.
 
-1. Create `visas-private/config.php` next to `public_html` (NOT inside it), from
-   `deploy/config.example.php`. Put the VenderCRM key in `api_key` and the CRM origin in `crm_url`.
-2. PHP 8.1+ (8.3 is fine), sessions on, `allow_url_fopen` on.
-3. Build with `VISAS_CONTACT_FORM=1 npm run build`, commit, deploy to staging.
-4. Send one test enquiry and confirm the lead appears in VenderCRM.
-5. Schedule `php scripts/queue.php --send --prune` every 5 minutes (details: `HOSTINGER-RELEASE.md`).
+1. visas.com.py needs its own Responde business and a key with only `contacts:write` (Anton's yes first).
+2. Create `visas-private/config.php` next to `public_html` (NOT inside it, folder 700, file 600) from
+   `deploy/config.example.php`. The key never goes in the repo, a page or a chat.
+3. PHP 8.1+, sessions on, `allow_url_fopen` on.
+4. On the server: `php scripts/responde-check.php --send-test` must print `PASS: test_accepted`. It uses
+   Responde's test mode: every check runs and no lead is stored.
+5. Schedule `php scripts/queue.php --send --prune` every 5 minutes. It retries waiting enquiries and removes
+   private copies after 30 days, which the privacy page promises.
+6. After deploy, with Anton's yes, send one marked enquiry through the live form and find it in Responde.
+7. Check that PHP sees the visitor's own address behind Hostinger's CDN. If every visitor shares one address,
+   the limit of 8 attempts per 10 minutes would apply to all of them together.
 
-The live site already has this wiring. A Git deploy must not touch `visas-private/`.
-If leads are passed to a partner, the privacy page must say so and name who receives them.
+`rejected` in the queue output means Responde refused the data; the visitor was asked to correct it.
+A Git deploy must not touch `visas-private/`. If leads go to a partner, the privacy page must name who receives them.
 
 ## 3. Before the live cutover (do not skip)
 

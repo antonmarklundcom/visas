@@ -36,8 +36,9 @@ function reply_error(string $code, int $status, string $field = ''): never {
     $messages=[
       'invalid'=>$en?'Check the highlighted field and try again.':'Revisá el campo indicado e intentá de nuevo.',
       'session'=>$en?'Please try again. The secure form has been refreshed.':'Volvé a intentar. Actualizamos la seguridad del formulario.',
-      'rate'=>$en?'Too many attempts. Please wait ten minutes or use WhatsApp.':'Hubo varios intentos. Esperá diez minutos o escribinos por WhatsApp.',
-      'unavailable'=>$en?'We could not save your enquiry. Your text remains in the form; try again or use WhatsApp.':'No pudimos guardar tu consulta. El texto sigue en el formulario; reintentá o escribinos por WhatsApp.',
+      'rate'=>$en?'Too many attempts. Please wait ten minutes and try again.':'Hubo varios intentos. Esperá diez minutos y volvé a intentar.',
+      'unavailable'=>$en?'We could not save your enquiry. Your text remains in the form; please try again in a few minutes.':'No pudimos guardar tu consulta. El texto sigue en el formulario; volvé a intentar en unos minutos.',
+      'rejected'=>$en?'We could not deliver your enquiry with these details. Check your phone number and email, then try again.':'No pudimos entregar tu consulta con estos datos. Revisá el teléfono y el correo, y volvé a intentar.',
       'size'=>$en?'The message is too long. Please shorten it.':'El mensaje es demasiado largo. Por favor, acortalo.',
     ];
     $message=$messages[$code]??$messages['unavailable'];
@@ -70,14 +71,15 @@ try {
     $result=visas_deliver($payload,$config);
 } catch(InvalidArgumentException $e) {reply_error('invalid',422,$e->getMessage());}
 catch(Throwable $e) {error_log('[visas] handler_unavailable');reply_error('unavailable',503);}
+if($result['status']==='rejected') {
+    if(str_contains($result['code'],'phone')) reply_error('invalid',422,'telefono');
+    reply_error('rejected',422);
+}
 $delivered=$result['status']==='delivered';
-$message=$delivered ? ($en?'Your enquiry was received. Keep your reference for follow-up.':'Recibimos tu consulta. Conservá la referencia para el seguimiento.') : ($en?'Your enquiry was saved, but delivery is pending. For a direct conversation, please use WhatsApp.':'Guardamos tu consulta, pero su entrega está pendiente. Para conversar directamente, escribinos por WhatsApp.');
+$message=$delivered ? ($en?'We received your enquiry. Keep your reference for follow-up.':'Recibimos tu consulta. Conservá la referencia para el seguimiento.') : ($en?'We saved your enquiry and will deliver it as soon as the connection is restored. You do not need to send it again.':'Guardamos tu consulta y la vamos a entregar cuando se restablezca la conexión. No hace falta que la envíes otra vez.');
 $ref=substr($result['id'],0,12);
-$source=($payload['page_url'] ?? '') ?: 'https://visas.com.py'.($en?'/en/contact/':'/contacto/');
-$topic=$payload['fields']['tipo_visa'] ?? ($en?'General enquiry':'Consulta general');
-$waText=$en ? 'Hi! I found visas.com.py. Page: '.$source.'. Interested in: '.$topic.'. Enquiry reference: '.$ref : 'Hola! Vengo de visas.com.py. Página: '.$source.'. Me interesa: '.$topic.'. Referencia de consulta: '.$ref;
-$waUrl='https://wa.me/595992279599?text='.rawurlencode($waText);
 if($delivered) $_SESSION['submission_id']=bin2hex(random_bytes(24));
-if($json){http_response_code($delivered?200:202);header('Content-Type: application/json');echo json_encode(['status'=>$result['status'],'message'=>$message,'reference'=>$ref,'duplicate'=>$result['duplicate'],'whatsapp_url'=>$waUrl]);exit;}
+if($json){http_response_code($delivered?200:202);header('Content-Type: application/json');echo json_encode(['status'=>$result['status'],'message'=>$message,'reference'=>$ref,'duplicate'=>$result['duplicate']]);exit;}
+http_response_code($delivered?200:202);
 header('Content-Type: text/html; charset=utf-8');
-echo '<!doctype html><html lang="'.($en?'en':'es').'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.($en?'Your enquiry':'Tu consulta').'</title><link rel="stylesheet" href="/assets/css/site.css"><main class="container section"><h1>'.($en?'Your enquiry':'Tu consulta').'</h1><p>'.esc_value($message).'</p><p>Ref: '.esc_value($ref).'</p><p><a class="button button--wa" href="'.esc_value($waUrl).'">WhatsApp</a></p><a href="'.($en?'/en/':'/').'">'.($en?'Home':'Inicio').'</a></main></html>';
+echo '<!doctype html><html lang="'.($en?'en':'es').'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.($en?'Your enquiry':'Tu consulta').'</title><link rel="stylesheet" href="/assets/css/site.css"><main class="container section"><h1>'.($en?'Your enquiry':'Tu consulta').'</h1><p>'.esc_value($message).'</p><p>Ref: '.esc_value($ref).'</p><a href="'.($en?'/en/':'/').'">'.($en?'Home':'Inicio').'</a></main></html>';

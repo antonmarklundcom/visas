@@ -1,5 +1,7 @@
 # visas.com.py — revised local build, 19 September 2026
 
+> **Superseded, 23 Dec 2026:** the form is always on and sends to Responde; WhatsApp and VenderCRM are gone. Follow `DEPLOY.md` section 2.
+
 Source folder: C:/Claude 1/visas-audit-fixes (branch fix/visas-audit-20260919).
 Original clean/live-matching build remains C:/Claude 1/visas-com-py on master.
 Nothing has been uploaded, committed or pushed. The original live site remains unchanged.
@@ -24,7 +26,7 @@ See HOSTINGER-RELEASE.md before publishing; AUDIT-FIXES.md maps all 36 audit fin
 
 ## Fable follow-up release
 
-The current public build is WhatsApp-first. Contact pages and the landing page do not advertise or render the CRM form. The tested PHP handler and private form templates remain available for later integration. Before re-enabling the public form, configure and verify CRM receipt, private storage and queue monitoring; then build with VISAS_CONTACT_FORM=1. This is a build setting, not a hosting environment switch for already-generated HTML. Default builds keep it off.
+The contact form is the only contact path; see DEPLOY.md section 2.
 
 Current information-only copy is applied in content-information.mjs through the existing editorial pass. Changes to legacy service copy in content.mjs may be superseded there. See FABLE-FOLLOWUP.md for the scope and remaining work.
 

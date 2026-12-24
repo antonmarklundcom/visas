@@ -1,4 +1,5 @@
 import { request } from 'node:http';
+import { createServer } from 'node:net';
 
 // Buffer PHP's connection-close responses before creating a standard Response.
 // This avoids a Node 24.19 built-in fetch parser assertion on Windows. Test-only;
@@ -27,5 +28,14 @@ export function fetchLocal(input, options = {}, redirects = 0) {
   req.on('error', reject);
   req.setTimeout(20000, () => req.destroy(new Error('Local test request timed out')));
   req.end(options.body === undefined ? undefined : String(options.body));
+ });
+}
+
+// A free port per run: other projects on this laptop run test servers too, and a fixed port can reach the wrong site.
+export function freePort() {
+ return new Promise((resolve, reject) => {
+  const probe = createServer();
+  probe.once('error', reject);
+  probe.listen(0, '127.0.0.1', () => { const { port } = probe.address(); probe.close(() => resolve(port)); });
  });
 }

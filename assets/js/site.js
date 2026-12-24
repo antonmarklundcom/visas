@@ -1,24 +1,4 @@
 (() => {
-  // Optional message preparation stays in the browser; only the user sends in WhatsApp.
-  const preparer = document.querySelector('[data-enquiry-preparer]');
-  if (preparer) {
-    const destination = preparer.querySelector('#enquiry-destination');
-    const stage = preparer.querySelector('#enquiry-stage');
-    const updateMessage = () => {
-      const en = preparer.dataset.lang === 'en';
-      const source = `${document.body.dataset.waPageLabel} (${document.body.dataset.waPageUrl}). `;
-      const message = en
-        ? `Hi! I found visas.com.py. Page: ${source}${destination.value ? 'Destination: ' + destination.value + '. ' : ''}${stage.value ? 'Topic: ' + stage.value + '. ' : ''}I have a general question. Please tell me who handles this channel and what help is available.`
-        : `Hola! Vengo de visas.com.py. Página: ${source}${destination.value ? 'Destino: ' + destination.value + '. ' : ''}${stage.value ? 'Tema: ' + stage.value + '. ' : ''}Tengo una consulta general. ¿Quién atiende este canal y qué ayuda está disponible?`;
-      preparer.querySelector('[data-enquiry-preview]').textContent = message;
-      preparer.querySelector('[data-enquiry-link]').href = `https://wa.me/${preparer.dataset.waNumber}?text=${encodeURIComponent(message)}`;
-    };
-    destination.addEventListener('change', updateMessage);
-    stage.addEventListener('change', updateMessage);
-    updateMessage();
-  }
-})();
-(() => {
   const burger = document.querySelector('.burger');
   const menu = document.querySelector('#mobile-menu');
   if (burger && menu) {
@@ -75,55 +55,16 @@
         reveals.forEach(el => el.classList.remove('is-pending'));
       }
     });
-    const sticky = document.querySelector('.mobile-wa');
+    const sticky = document.querySelector('.mobile-cta');
     if (form && sticky) {
       new IntersectionObserver(entries => {
         sticky.hidden = entries.some(entry => entry.isIntersecting);
-      }, { threshold: 0 }).observe(form);
+      }, { threshold: 0 }).observe(form.closest('.contact-ticket'));
     }
   }
 })();
 document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
 
-// P7: native dialog supplies modal focus containment and Escape handling.
-(() => {
-  const dialog = document.querySelector('#wa-menu');
-  if (!dialog) return;
-  let trigger;
-  const nav = document.querySelector('#mobile-menu');
-  let restoreNav = false;
-  document.querySelectorAll('[data-wa-trigger]').forEach(button => {
-    button.addEventListener('click', event => {
-      event.preventDefault();
-      trigger = button;
-      restoreNav = Boolean(nav?.contains(button));
-      // The navigation link handler closes its dialog before this handler runs.
-      if (nav?.open) nav.close();
-      dialog.showModal();
-      trigger.setAttribute('aria-expanded', 'true');
-      dialog.querySelector('[data-wa-option]').focus();
-    });
-  });
-  dialog.querySelector('.wa-menu__close').addEventListener('click', () => dialog.close());
-  dialog.querySelectorAll('[data-wa-option]').forEach(option => option.addEventListener('click', () => dialog.close()));
-  dialog.addEventListener('click', event => {
-    const rect = dialog.getBoundingClientRect();
-    if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
-  });
-  dialog.addEventListener('close', () => {
-    trigger?.setAttribute('aria-expanded', 'false');
-    if (restoreNav && !nav.open) {
-      nav.showModal();
-      document.body.classList.add('menu-open');
-      document.querySelector('.burger').setAttribute('aria-expanded', 'true');
-    }
-    trigger?.focus();
-  });
-  // A queued navigation close event must not steal focus from the intent menu.
-  nav?.addEventListener('close', () => {
-    if (dialog.open) dialog.querySelector('[data-wa-option]').focus();
-  });
-})();
 // Optional measurement: consent first; no enquiry fields or full URLs in events.
 (() => {
  const id=document.querySelector('meta[name="analytics-id"]')?.content;
@@ -138,8 +79,7 @@ document.querySelector('[data-print]')?.addEventListener('click', () => window.p
   else window.gtag('consent','update',{analytics_storage:'granted'});
  }
  if(id&&/^G-[A-Z0-9]+$/.test(id)){settings.hidden=false;if(read()==='yes')enable();else if(read()!=='no')panel.hidden=false;settings.addEventListener('click',()=>{panel.hidden=false;panel.querySelector('button').focus();});panel.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const yes=b.dataset.consentChoice==='yes';try{localStorage.setItem('visas-analytics',yes?'yes':'no');}catch{}allowed=yes;window['ga-disable-'+id]=!yes;if(yes)enable();else window.gtag?.('consent','update',{analytics_storage:'denied'});panel.hidden=true;}));}
- document.querySelectorAll('[data-wa-trigger]').forEach(a=>a.addEventListener('click',()=>track('whatsapp_menu_open')));
- document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.addEventListener('click',()=>{if(!a.hasAttribute('data-wa-trigger'))track('whatsapp_click',{intent:a.dataset.waOption||'contextual'});}));
+ document.querySelectorAll('[data-form-link]').forEach(a=>a.addEventListener('click',()=>track('form_link_click')));
 })();
 
 const visasAttribution=(()=>{
@@ -155,9 +95,12 @@ const visasAttribution=(()=>{
  const form=document.querySelector('#contact-form');if(!form)return;
  const en=form.dataset.lang==='en',error=document.querySelector('#form-error'),result=document.querySelector('#form-result');
  const submit=form.querySelector('[type=submit]'),label=submit.textContent;
- form.elements.page_url.value=location.origin+location.pathname;
+ // The useful page is the one that raised the question, so prefer the previous page of this site.
+ const previous=(()=>{try{const url=new URL(document.referrer);return url.origin===location.origin&&url.pathname!=='/lead-forward.php'?url.pathname:'';}catch{return '';}})();
+ form.elements.page_url.value=location.origin+(previous||location.pathname);
+ const guess=Object.entries({'/visa-americana/turista/':'Turista EE.UU.','/visa-americana/renovacion/':'Renovación EE.UU.','/visa-americana/estudiante/':'Estudiante o Work and Travel','/work-and-travel/':'Estudiante o Work and Travel','/visa-americana/trabajo/':'Trabajo EE.UU.','/visa-canada/':'Canadá','/visa-espana/':'España','/visa-australia/':'Australia','/residencia-en-paraguay/':'Residencia en Paraguay','/en/paraguay-visa/':'Paraguay entry visa','/en/us-visa-from-paraguay/':'US visitor visa','/en/canada-visa-from-paraguay/':'Canada visa'}).find(([path])=>previous.startsWith(path))?.[1];
  const attr=visasAttribution;const query=new URLSearchParams(location.search);
- const topic=query.get('topic');if(topic&&[...form.elements.tipo_visa.options].some(o=>o.value===topic))form.elements.tipo_visa.value=topic;
+ const topic=query.get('topic')||guess;if(topic&&[...form.elements.tipo_visa.options].some(o=>o.value===topic))form.elements.tipo_visa.value=topic;
  async function token(){const r=await fetch('/lead-forward.php?action=token',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('session');const t=await r.json();form.elements.csrf.value=t.csrf;form.elements.submission_id.value=t.submission_id;}
  let ready=token().then(()=>true,()=>false);
  function showError(message,field){error.textContent=message;error.hidden=false;const input=field?form.elements.namedItem(field):null;if(input&&input.type!=='hidden'){input.setAttribute('aria-invalid','true');input.setAttribute('aria-describedby','form-error');input.focus();}else error.focus();}
@@ -171,9 +114,9 @@ const visasAttribution=(()=>{
    const body=await response.json();
    if(body.status==='error'){if(body.csrf)form.elements.csrf.value=body.csrf;showError(body.message,body.field);return;}
    if(!['pending','delivered'].includes(body.status))throw Error('response');
-   result.replaceChildren();const h=document.createElement('h2');h.textContent=body.status==='delivered'?(en?'Enquiry received':'Consulta recibida'):(en?'Delivery pending':'Entrega pendiente');const p=document.createElement('p');p.textContent=body.message;const ref=document.createElement('p');ref.textContent='Ref: '+body.reference;const wa=document.createElement('a');wa.className='button button--wa';wa.href=body.whatsapp_url;wa.textContent=en?'Continue on WhatsApp':'Seguir por WhatsApp';wa.addEventListener('click',()=>window.visasTrack?.('whatsapp_click',{intent:'form_followup'}));result.append(h,p,ref,wa);result.hidden=false;result.focus();
-   if(body.status==='delivered'){form.hidden=true;if(!body.duplicate)window.visasTrack?.('generate_lead',{delivery:'crm'});}else{window.visasTrack?.('lead_pending');}
-  }catch{showError(en?'We could not confirm delivery. Your text is still here. Retry or use WhatsApp.':'No pudimos confirmar el envío. Tu texto sigue acá. Reintentá o escribinos por WhatsApp.');}
+   result.replaceChildren();const h=document.createElement('h2');h.textContent=body.status==='delivered'?(en?'Enquiry received':'Consulta recibida'):(en?'Enquiry saved':'Consulta guardada');const p=document.createElement('p');p.textContent=body.message;const ref=document.createElement('p');ref.textContent='Ref: '+body.reference;result.append(h,p,ref);result.hidden=false;result.focus();
+   form.hidden=true;if(body.status==='delivered'){if(!body.duplicate)window.visasTrack?.('generate_lead',{delivery:'crm'});}else{window.visasTrack?.('lead_pending');}
+  }catch{showError(en?'We could not confirm delivery. Your text is still here. Please try again.':'No pudimos confirmar el envío. Tu texto sigue acá. Volvé a intentar.');}
   finally{submit.disabled=false;submit.textContent=label;}
  });
 })();

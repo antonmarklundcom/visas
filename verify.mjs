@@ -1,5 +1,5 @@
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
-import {PAGES,SITE,WA_NUMBER,LANGUAGE_PAIRS} from './content.mjs';
+import {PAGES,SITE,LANGUAGE_PAIRS} from './content.mjs';
 const ROOT=import.meta.dirname;
 const expected=PAGES.map(p=>p.path);
 export const ROUTES=expected;
@@ -23,12 +23,6 @@ for(const p of PAGES){const h=pages.get(p.path);if(!h)continue;const prefix=p.pa
  for(const match of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)){try{const obj=JSON.parse(match[1]);check(obj['@graph'].length>0,prefix+'schema graph');}catch{check(false,prefix+'invalid JSON-LD');}}
  for(const m of h.matchAll(/<a\b[^>]*href="([^"]+)"/g)){
   const href=decode(m[1]);if(href.startsWith('#')){check(h.includes('id="'+href.slice(1)+'"'),prefix+'missing anchor '+href);continue;}
-  if(href.startsWith('https://wa.me/')){
-   const target=new URL(href),message=target.searchParams.get('text')||'';
-   check(target.pathname==='/'+WA_NUMBER,prefix+'WhatsApp recipient');
-   check(message.includes('visas.com.py')&&message.includes(SITE+p.path),prefix+'WhatsApp website and source page');
-   check(message.includes(p.waContext||p.label||p.hero.title),prefix+'WhatsApp page topic');
-  }
   if(!href.startsWith('/'))continue;const target=href.split(/[?#]/)[0];check(target==='/lead-forward.php'||pages.has(target),prefix+'broken internal link '+target);
  }
  for(const m of h.matchAll(/(?:src|href)="(\/assets\/[^"?]+)(?:\?[^\"]*)?"/g))assets.add(m[1]);
@@ -37,10 +31,16 @@ for(const p of PAGES){const h=pages.get(p.path);if(!h)continue;const prefix=p.pa
  if(p.hero.image)check(/<img[^>]*loading="eager"[^>]*fetchpriority="high"/.test(h),prefix+'hero priority');
  if(p.type==='guide'){const a=p.sections.find(s=>s.type==='article');check(a.items.length>=3,prefix+'guide sections');check(a.items.every(i=>i.paragraphs.length&&i.id),prefix+'guide coverage');check(h.includes('Fuentes oficiales')&&h.includes(`<time datetime="${p.updated}">`),prefix+'source and date');}
  if(p.type==='service')check(h.includes('Official sources')||h.includes('Fuentes oficiales'),prefix+'official sources');
- if(p.type==='home'){check(h.includes('¿Qué querés consultar?')&&h.includes('Cerrar consultas">×'),prefix+'dialog text');check((h.match(/class="ticket service-ticket/g)||[]).length===3,prefix+'three primary paths');}
- else check(!h.includes('data-wa-trigger'),prefix+'direct WhatsApp');
+ if(p.type==='home'){check((h.match(/class="ticket service-ticket/g)||[]).length===3,prefix+'three primary paths');}
  if(h.includes('<form')){check(h.includes('name="csrf"')&&h.includes('name="submission_id"'),prefix+'secure form fields');check(h.includes('<option value="">'),prefix+'neutral topic');check(h.includes(p.lang==='en'?'href="/en/privacy/"':'href="/privacidad/"'),prefix+'privacy link');}
 }
+// The form is the only contact path: no messaging link, phone link or number of ours anywhere public.
+const publicFiles=[...pages.entries(),...['assets/js/site.js','assets/css/site.css','lead-forward.php','lib/forms/es.html','lib/forms/en.html'].map(f=>[f,fs.readFileSync(path.join(ROOT,f),'utf8')])];
+for(const [name,text] of publicFiles)check(!/wa\.me|whats\s?app|href="tel:|"telephone"|992\D?279\D?599|995\D?628\D?862/i.test(text),name+': phone or WhatsApp contact');
+for(const p of PAGES){const h=pages.get(p.path),links=[...h.matchAll(/href="([^"]*)" data-form-link/g)].map(m=>m[1]);const form=h.includes('id="contact-form"');
+ check(links.length>0&&links.every(l=>l===(form?'':p.lang==='en'?'/en/contact/':'/contacto/')+'#contact-form'),p.path+': calls to action lead to the form');}
+for(const r of ['/contacto/','/en/contact/','/lp/visa-americana/'])check(pages.get(r).includes('id="contact-form"'),r+': form is on the page');
+check(!/rsp_(?:live|test)_/.test(publicFiles.map(f=>f[1]).join('')+fs.readFileSync(path.join(ROOT,'lib/leads.php'),'utf8')),'no Responde key in code');
 for(const a of assets)check(fs.existsSync(path.join(ROOT,a)), 'missing asset '+a);
 for(const [es,en] of LANGUAGE_PAIRS)for(const route of [es,en]){const h=pages.get(route)||'';for(const [lang,r] of [['es',es],['en',en],['x-default',es]])check(h.includes(`hreflang="${lang}" href="${SITE+r}"`),route+' reciprocal hreflang');}
 const sitemap=fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8');const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.deepEqual(urls.sort(),PAGES.filter(p=>p.sitemap!==false).map(p=>SITE+p.path).sort());
