@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { fetchLocal as fetch } from './local-test-http.mjs';
+import { fetchLocal as fetch, freePort } from './local-test-http.mjs';
 import { spawn } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, readdir, rm, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -28,7 +28,7 @@ const mock=createServer(async(req,res)=>{
  stored.set(id,raw);reply(201,{contactId:'test-contact',created:true,leadId:'test-lead',opportunityId:null,taskId:null});
 });
 await new Promise(r=>mock.listen(0,'127.0.0.1',r));
-const port=8878,base=`http://127.0.0.1:${port}`,configFile=path.join(storage,'config.php');
+const port=await freePort(),base=`http://127.0.0.1:${port}`,configFile=path.join(storage,'config.php');
 const configure=(key=KEY)=>writeFile(configFile,`<?php return ['responde_business_id'=>'${BUSINESS}','responde_api_key'=>'${key}'];`);
 await configure();
 const env={...process.env,VISAS_STORAGE_DIR:storage,VISAS_CONFIG_FILE:configFile,VISAS_TEST_RESPONDE_URL:`http://127.0.0.1:${mock.address().port}`,VISAS_TEST_MODE:'1'};
