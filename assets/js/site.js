@@ -59,7 +59,7 @@
     if (form && sticky) {
       new IntersectionObserver(entries => {
         sticky.hidden = entries.some(entry => entry.isIntersecting);
-      }, { threshold: 0 }).observe(form);
+      }, { threshold: 0 }).observe(form.closest('.contact-ticket'));
     }
   }
 })();
